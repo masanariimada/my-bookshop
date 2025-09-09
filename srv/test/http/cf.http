@@ -1,0 +1,17 @@
+@authUrl=https://eb7b7a99trial.authentication.us10.hana.ondemand.com
+@clientid=sb-my-bookshop-eb7b7a99trial-dev!t506273
+@clientsecret=1319832d-dd8c-4b1e-a5b3-7c149cb8008f$x8uel3LvOQVTF-nHXpw0nQRl-46Rizb4vIO_EhmTW2o=
+@server=https://eb7b7a99trial-dev-my-bookshop-srv.cfapps.us10-001.hana.ondemand.com
+
+### Get Token
+# @name client_credentials_grant
+POST {{authUrl}}/oauth/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&client_id={{clientid}}&client_secret={{clientsecret}}
+
+### Get books
+GET {{server}}/odata/v4/catalog/Books?
+Authorization: Bearer {{client_credentials_grant.response.body.access_token}}
+
+
